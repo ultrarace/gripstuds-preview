@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    3D 钉模型（Three.js）
    --------------------------------------------------------------------------
    给零基础朋友的说明：
@@ -54,8 +54,8 @@
   var scene = new THREE.Scene();
 
   var camera = new THREE.PerspectiveCamera(34, 4 / 3, 0.1, 100);
-  camera.position.set(0, 0.5, 5.4);
-  camera.lookAt(0, -0.03, 0);
+  camera.position.set(0, 0.92, 4.75);
+  camera.lookAt(0, -0.16, 0);
 
   // ---------- 4. 用一张「渐变图」冒充环境光反射 ----------
   // 金属材质如果没有环境反射会发黑，这里用 canvas 画一张渐变当环境贴图，不依赖任何图片文件
@@ -99,7 +99,7 @@
   // ---------- 5. 灯光 ----------
   scene.add(new THREE.HemisphereLight(0xbfe4ff, 0x0a1620, 0.35));
 
-  var keyLight = new THREE.DirectionalLight(0xdff0ff, 1.15);
+  var keyLight = new THREE.DirectionalLight(0xdff0ff, 0.85);
   keyLight.position.set(3.2, 4.6, 3.6);
   scene.add(keyLight);
 
@@ -107,125 +107,163 @@
   rimLight.position.set(-4.2, 1.6, -2.8);
   scene.add(rimLight);
 
-  var fillLight = new THREE.PointLight(0x7fd3f0, 3.4, 12);
+  var fillLight = new THREE.PointLight(0x7fd3f0, 2.6, 12);
   fillLight.position.set(-1.6, -2.2, 3.2);
   scene.add(fillLight);
 
   // 钉尖前面补一盏小灯，不然朝下的尖会黑成一团
-  var tipFill = new THREE.PointLight(0xe6f4ff, 6.5, 9);
+  var tipFill = new THREE.PointLight(0xe6f4ff, 4.0, 9);
   tipFill.position.set(0.3, -1.9, 2.9);
   scene.add(tipFill);
 
   // ---------- 6. 材质 ----------
   // 304 不锈钢：metalness=1 表示纯金属，roughness 越小越亮
   var steelMat = new THREE.MeshStandardMaterial({
-    color: 0x9fb1bf,
+    color: 0x97a4ae,
     metalness: 1.0,
-    roughness: 0.22,
-    envMapIntensity: 1.35
+    roughness: 0.19,
+    envMapIntensity: 1.55
   });
 
   // 驱动头稍微哑一点，避免和杆身糊成一片
   var headMat = new THREE.MeshStandardMaterial({
-    color: 0x8fa0ad,
+    color: 0x86929c,
     metalness: 1.0,
-    roughness: 0.4,
-    envMapIntensity: 1.15
+    roughness: 0.34,
+    envMapIntensity: 1.3
   });
 
-  // ---------- 7. 搭模型 ----------
+  // ---------- 7. 搭模型（照着真实产品做：薄锥形法兰 + 粗牙螺纹 + 尖头）----------
   var stud = new THREE.Group();   // 整个钉，拖拽/自动旋转都转这个组
   scene.add(stud);
 
-  // 7.1 杆身：上粗下细的圆柱
-  var shank = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.265, 1.55, 28), steelMat);
-  shank.position.y = 0.02;
-  stud.add(shank);
+  // 7.1 钉身：上粗下细的锥形杆
+  var core = new THREE.Mesh(new THREE.CylinderGeometry(0.175, 0.105, 1.33, 28), steelMat);
+  core.position.y = -0.245;       // 顶端 y≈0.42，底端 y≈-0.91
+  stud.add(core);
 
-  // 7.2 螺纹：沿一条螺旋线扫出一根细管
-  //     螺旋半径特意做得和杆身差不多，让管体一半埋进杆里，
-  //     露出来的部分才像「凸起的螺纹」，而不是一串独立的圆环
-  var helixPoints = [];
-  var turns = 9;        // 圈数
-  var segments = 340;   // 采样点，越多越顺滑
-  var helixRadius = 0.30;
-  for (var i = 0; i <= segments; i++) {
-    var t = i / segments;
-    var angle = t * turns * Math.PI * 2;
-    var y = 0.72 - t * 1.42;   // 从上往下走
-    helixPoints.push(new THREE.Vector3(Math.cos(angle) * helixRadius, y, Math.sin(angle) * helixRadius));
+  // 7.2 钉尖：真正的螺丝尖（一个小小的圆锥），不是另加的装饰
+  var gimlet = new THREE.Mesh(new THREE.ConeGeometry(0.105, 0.30, 28), steelMat);
+  gimlet.rotation.x = Math.PI;    // 圆锥默认尖朝上，翻过来尖朝下
+  gimlet.position.y = -1.06;
+  stud.add(gimlet);
+
+  // 7.3 螺纹：自己按「圆柱坐标 + 一个梯形截面」扫出来
+  //     为什么不用现成的挤出？因为沿螺旋线挤出时截面会被「扭」成一片薄飘带，
+  //     手工按柱坐标铺面，齿形才会稳稳地朝外、厚度一致，像真正的粗牙螺纹。
+  function buildThread() {
+    var N = 260;                 // 沿螺旋的分段数
+    var threadTurns = 5.5;       // 圈数
+    var yTop = 0.44;             // 从哪里开始
+    var span = 1.30;             // 往下走多长
+    var positions = [];
+    var indices = [];
+
+    for (var i = 0; i <= N; i++) {
+      var t = i / N;
+      var a = t * threadTurns * Math.PI * 2;
+      var rc = 0.175 - t * 0.062;            // 杆身半径，往下越来越细
+      var y = yTop - t * span;
+      var ca = Math.cos(a);
+      var sa = Math.sin(a);
+
+      // 截面四个点：根上、齿顶上、齿顶下、根下（径向偏移, 轴向偏移）
+      var prof = [
+        [rc - 0.02, 0.058],
+        [rc + 0.095, 0.015],
+        [rc + 0.095, -0.015],
+        [rc - 0.02, -0.058]
+      ];
+      for (var p = 0; p < 4; p++) {
+        positions.push(prof[p][0] * ca, y + prof[p][1], prof[p][0] * sa);
+      }
+    }
+
+    // 把相邻两圈的四个点连成四段带子（每段两个三角形）
+    for (var s = 0; s < N; s++) {
+      for (var e = 0; e < 4; e++) {
+        var a0 = s * 4 + e;
+        var a1 = s * 4 + (e + 1) % 4;
+        var b0 = (s + 1) * 4 + e;
+        var b1 = (s + 1) * 4 + (e + 1) % 4;
+        indices.push(a0, b0, a1, a1, b0, b1);
+      }
+    }
+
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    return new THREE.Mesh(geo, threadMat);
   }
-  var threadCurve = new THREE.CatmullRomCurve3(helixPoints);
-  var thread = new THREE.Mesh(new THREE.TubeGeometry(threadCurve, 560, 0.085, 10, false), steelMat);
-  stud.add(thread);
 
-  // 7.3 法兰盘：用「旋转成型」画一条带倒角的截面，比直接叠圆柱更真实
+  // 螺纹单独一份材质：双面渲染，避免手工铺面时有个别面朝向反了发黑
+  var threadMat = new THREE.MeshStandardMaterial({
+    color: 0x9aa7b1, metalness: 1.0, roughness: 0.26, envMapIntensity: 1.5,
+    side: THREE.DoubleSide
+  });
+  stud.add(buildThread());
+
+  // 7.4 法兰：薄薄的锥形圆盘（照片里那块 9 mm 的盘），中间略鼓、边缘很薄
   var flangeProfile = [
-    new THREE.Vector2(0.30, 0.00),
-    new THREE.Vector2(0.64, 0.00),
-    new THREE.Vector2(0.665, 0.035),
-    new THREE.Vector2(0.665, 0.115),
-    new THREE.Vector2(0.62, 0.155),
-    new THREE.Vector2(0.30, 0.155)
+    new THREE.Vector2(0.175, 0.150),
+    new THREE.Vector2(0.300, 0.128),
+    new THREE.Vector2(0.460, 0.070),
+    new THREE.Vector2(0.585, 0.030),
+    new THREE.Vector2(0.610, 0.004),
+    new THREE.Vector2(0.590, -0.026),
+    new THREE.Vector2(0.320, -0.044),
+    new THREE.Vector2(0.175, -0.052)
   ];
-  var flange = new THREE.Mesh(new THREE.LatheGeometry(flangeProfile, 56), steelMat);
-  flange.position.y = 0.735;
+  var flange = new THREE.Mesh(new THREE.LatheGeometry(flangeProfile, 64), steelMat);
+  flange.position.y = 0.330;
   stud.add(flange);
 
-  // 7.4 驱动头：六角柱
-  var head = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.30, 0.30, 6), headMat);
-  head.position.y = 1.045;
-  stud.add(head);
+  // 7.5 驱动面底座：法兰正中那圈低矮的圆台
+  var faceBase = new THREE.Mesh(new THREE.CylinderGeometry(0.238, 0.262, 0.06, 36), headMat);
+  faceBase.position.y = 0.462;
+  stud.add(faceBase);
 
-  // 7.5 六角孔：一个深色小圆筒，营造「内六角」的凹陷感
-  var socket = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.145, 0.145, 0.10, 6, 1, true),
-    new THREE.MeshStandardMaterial({
-      color: 0x1b2a36,
-      metalness: 0.7,
-      roughness: 0.85,
-      side: THREE.DoubleSide
-    })
-  );
-  socket.position.y = 1.16;
-  stud.add(socket);
-
-  // 7.6 钉尖底座：连接杆身和防滑面
-  var tipBase = new THREE.Mesh(new THREE.CylinderGeometry(0.40, 0.31, 0.16, 28), steelMat);
-  tipBase.position.y = -0.755;
-  stud.add(tipBase);
-
-  // ---------- 8. 两种防滑面 ----------
-  // 三角面：三棱锥（radialSegments = 3）
+  // ---------- 8. 两种防滑面（装在圆台上，面向冰面）----------
+  // 8.1 三角防滑面：一块三棱台，三条棱就是咬冰的边
   var triangleGroup = new THREE.Group();
-  var triCone = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.04, 0.60, 3), steelMat);
-  triCone.rotation.y = Math.PI / 2;   // 转一下，让一个平面朝外，看着更「三角」
-  triCone.position.y = -0.30;
-  triangleGroup.add(triCone);
+  var triPad = new THREE.Mesh(new THREE.CylinderGeometry(0.245, 0.262, 0.075, 3), headMat);
+  triPad.rotation.y = 0;             // 让一个平面正对镜头，三角面更清楚
+  triPad.position.y = 0.518;
+  triangleGroup.add(triPad);
 
-  // 三叉面：三个尖锥，120° 分布，再加一圈连接盘
+  // 8.2 三叉防滑面：中心圆柱 + 三条呈 120° 分布的棱
   var tridentGroup = new THREE.Group();
-  var tridentPlate = new THREE.Mesh(new THREE.CylinderGeometry(0.40, 0.33, 0.10, 24), steelMat);
-  tridentPlate.position.y = -0.05;
-  tridentGroup.add(tridentPlate);
-
+  var hub = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.125, 0.075, 24), headMat);
+  hub.position.y = 0.518;
+  tridentGroup.add(hub);
   for (var k = 0; k < 3; k++) {
-    var a = (k / 3) * Math.PI * 2 - Math.PI / 2;
-    var spike = new THREE.Mesh(new THREE.ConeGeometry(0.145, 0.52, 16), steelMat);
-    spike.rotation.x = Math.PI;             // 圆锥默认尖朝上，翻过来尖朝下
-    spike.position.set(Math.cos(a) * 0.19, -0.32, Math.sin(a) * 0.19);
-    tridentGroup.add(spike);
+    var armAngle = (k / 3) * Math.PI * 2 - Math.PI / 2;
+    var arm = new THREE.Mesh(new THREE.BoxGeometry(0.235, 0.075, 0.095), headMat);
+    arm.rotation.y = -armAngle;
+    arm.position.set(Math.cos(armAngle) * 0.115, 0.518, Math.sin(armAngle) * 0.115);
+    tridentGroup.add(arm);
   }
 
-  // 两个防滑面放在同一个位置，只显示其中一个
-  triangleGroup.position.y = -0.84;
-  tridentGroup.position.y = -0.84;
+  // 8.3 两种面共用中心的内六角孔（照片里那个深色小孔，用来插专用扳手）
+  var socketMat = new THREE.MeshStandardMaterial({
+    color: 0x1b2a36, metalness: 0.75, roughness: 0.8, side: THREE.DoubleSide
+  });
+  var socket = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.078, 0.06, 6, 1, true), socketMat);
+  socket.position.y = 0.545;
+
+  // 两个面放在同一位置，只显示其中一个
   tridentGroup.visible = false;
   stud.add(triangleGroup);
   stud.add(tridentGroup);
+  // 内六角孔跟着当前显示的面一起切换，所以各放一个
+  var triSocket = socket.clone();
+  var triSocket2 = socket.clone();
+  triangleGroup.add(triSocket);
+  tridentGroup.add(triSocket2);
 
   // 让模型整体稍微倾斜，看起来更有产品图的感觉
-  stud.rotation.z = -0.06;
+  stud.rotation.z = -0.55;   // 侧倾一点，让法兰的防滑面能被看到
 
   // ---------- 9. 地面柔光（一个半透明圆盘，像产品图里的投影）----------
   function makeShadowTexture() {
@@ -251,7 +289,7 @@
     })
   );
   shadow.rotation.x = -Math.PI / 2;
-  shadow.position.y = -1.42;
+  shadow.position.y = -1.28;
   scene.add(shadow);
 
   // ---------- 10. 防滑面切换 ----------
