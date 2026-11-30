@@ -1,6 +1,6 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <!--
-  GripStuds · 本地预览站（人行走用 / 冰面防滑定位）
+  StudlyLab Ice Studs · 本地预览站（人行走用 / 冰面防滑定位）
   ------------------------------------------------------------------
   这个文件夹是独立的新站，和上一层的 index.html / style.css / script.js 无关，
   不会覆盖或改动原有的 Studly Lab 站点。
@@ -20,8 +20,8 @@
   <meta charset="UTF-8" />
   <!-- 让手机端也按真实宽度渲染，不然手机上会是缩小版网页 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GripStuds by StudlyLab — 304 Stainless Ice Studs for Walking Boots</title>
-  <meta name="description" content="26 rust-resistant 304 stainless-steel studs that screw into the lugs of your walking boots. Triangle or trident grip face. No pull-on cleats, no cobbler — grip on ice and packed snow in five minutes." />
+  <title>StudlyLab Ice Studs — 304 Stainless Winter Studs for Walking Boots</title>
+  <meta name="description" content="Rust-resistant 304 stainless-steel ice studs that screw into the lugs of your walking boots — 17 to 32 per pair. Triangle or trident grip face, 3.5 mm standing proud, 10 mm into the sole. No pull-on cleats, no cobbler." />
 
   <!-- 本地字体声明：文件在 assets/fonts/ 里，离线也能显示 -->
   <style>
@@ -73,8 +73,8 @@
           <h1>The sidewalk shouldn't be the <em>dangerous part</em> of winter.</h1>
 
           <p class="lead">
-            GripStuds screw into the lugs your boots already have — 26 stainless-steel studs
-            (304, so the water on the ice doesn't rust them) that turn a solid rubber sole into
+            StudlyLab Ice Studs screw into the lugs your boots already have — 17 to 32 stainless-steel studs
+            per pair (304, so the water on the ice doesn't rust them) that turn a solid rubber sole into
             winter traction. No pull-on cleats, no cobbler, no glue. Five minutes with the
             included key, and the ice stops deciding your route.
           </p>
@@ -88,7 +88,7 @@
             <div><dt>15.5 mm</dt><dd>stud length</dd></div>
             <div><dt>2 faces</dt><dd>triangle / trident</dd></div>
             <div><dt>304 SS</dt><dd>rust-resistant</dd></div>
-            <div><dt>≈7.5 mm</dt><dd>bite above lug</dd></div>
+            <div><dt>3.5 mm</dt><dd>bite above lug</dd></div>
           </dl>
         </div>
 
@@ -104,7 +104,7 @@
               <span>3 contact edges per stud</span>
             </div>
           </div>
-          <figcaption>Field test · snow-packed trail, −4 °C · 26 studs per pair</figcaption>
+          <figcaption>Field test · snow-packed trail, −4 °C · 17–32 studs per pair</figcaption>
         </figure>
       </div>
 
@@ -156,7 +156,7 @@
             <span class="card-tag">Option C</span>
             <h3>Studs that live in the boot</h3>
             <p>
-              GripStuds thread into the raised lugs of your own sole and stay there all season.
+              StudlyLab Ice Studs thread into the raised lugs of your own sole and stay there all season.
               Nothing to strap on, nothing to carry, nothing that slides sideways mid-stride.
             </p>
             <p class="card-foot">Boots look and flex the way they always did.</p>
@@ -170,25 +170,25 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <p class="eyebrow">02 — The stud</p>
-          <h2>15.5 mm long. Only about 7.5 mm of it ever touches the ice.</h2>
+          <h2>15.5 mm long. Only 3.5 mm of it stands proud to bite.</h2>
           <p class="lead">
-            Most of the stud is thread — it has to hold through a whole winter of walking.
+            10 mm of it screws into the sole, where it has to hold through a whole winter of walking.
             The working part is the point that stands proud of your boot's lug.
           </p>
         </div>
 
         <div class="design-grid">
           <figure class="design-figure reveal">
-            <img src="./assets/img/spec-side.jpg" alt="Single GripStuds stud with dimension callouts" />
-            <figcaption>Dimensional check · 4 mm head / 11.5 mm thread / 9 mm flange</figcaption>
+            <img src="./assets/img/spec-side.jpg" alt="Single StudlyLab ice stud with dimension callouts" />
+            <figcaption>Dimensional check · 4 mm head / 10 mm thread / 9 mm flange</figcaption>
           </figure>
 
           <div class="design-list reveal">
             <div class="design-row">
-              <span class="design-num">11.5<small>mm</small></span>
+              <span class="design-num">10<small>mm</small></span>
               <div>
                 <h4>Threaded point</h4>
-                <p>Coarse self-tapping thread that grips rubber instead of cutting through it.</p>
+                <p>10 mm of coarse self-tapping thread buried in the sole — it grips the rubber instead of cutting through it.</p>
               </div>
             </div>
             <div class="design-row">
@@ -206,10 +206,10 @@
               </div>
             </div>
             <div class="design-row design-row--accent">
-              <span class="design-num">≈7.5<small>mm</small></span>
+              <span class="design-num">3.5<small>mm</small></span>
               <div>
                 <h4>Effective bite</h4>
-                <p>Lugs on a typical walking boot stand about 4 mm proud, leaving ≈7.5 mm of point working against the ice.</p>
+                <p>The face stands 3.5 mm above the lug — enough to bite ice, short enough to stay stable underfoot.</p>
               </div>
             </div>
             <p class="note">
@@ -225,9 +225,9 @@
         <div class="stud3d reveal" id="stud3d">
           <div class="stud3d-stage" id="stud3dStage">
             <!-- 3D 画布；浏览器不支持 WebGL 时会被隐藏 -->
-            <canvas id="stud3dCanvas" aria-label="Rotating 3D model of a GripStuds stud"></canvas>
+            <canvas id="stud3dCanvas" aria-label="Rotating 3D model of a StudlyLab ice stud"></canvas>
             <!-- 退路：不支持 3D 时显示的静态图 -->
-            <img class="stud3d-fallback" src="./assets/img/product-detail.jpg" alt="GripStuds stud, close-up" />
+            <img class="stud3d-fallback" src="./assets/img/product-detail.jpg" alt="StudlyLab ice stud, close-up" />
             <span class="stud3d-hint">Drag to spin</span>
             <span class="stud3d-tag">304 stainless</span>
           </div>
@@ -288,7 +288,7 @@
             </div>
 
             <div class="chart-row">
-              <span class="chart-label">Triangle 26, forefoot + heel</span>
+              <span class="chart-label">Triangle face · forefoot + heel</span>
               <div class="chart-track">
                 <div class="chart-bar" style="--bar: 100%">
                   <span class="chart-value">0.31</span>
@@ -331,7 +331,7 @@
           <!-- 26 钉：主推，给日常走路 -->
           <article class="pack-card reveal">
             <div class="pack-plate">
-              <img src="./assets/img/product-kit.jpg" alt="26 triangle-profile GripStuds with installation key" />
+              <img src="./assets/img/product-kit.jpg" alt="26 triangle-profile ice studs with installation key" />
               <span class="pack-badge">Most popular for walking</span>
             </div>
             <div class="pack-body">
@@ -340,7 +340,7 @@
               <ul class="pack-list">
                 <li>26 triangle-face studs + install key</li>
                 <li>Three flat contact edges — all-round bite on ice and packed snow</li>
-                <li>Enough for one pair: 8–10 forefoot + 4–6 heel per boot</li>
+                <li>Covers a typical pair: 8–10 forefoot + 4–6 heel per boot (17–32 per pair)</li>
                 <li>Best on hiking, winter and work boots with solid rubber lugs</li>
               </ul>
               <a class="btn btn-primary pack-cta" href="#fit">Check your boots first</a>
@@ -350,7 +350,7 @@
           <!-- 30 钉：更硬的地形 -->
           <article class="pack-card reveal">
             <div class="pack-plate pack-plate--photo">
-              <img src="./assets/img/tri30-box.png" alt="30 trident-profile GripStuds in a clear storage case with key" />
+              <img src="./assets/img/tri30-box.png" alt="30 trident-profile ice studs in a clear storage case with key" />
               <span class="pack-badge">Heavier ground</span>
             </div>
             <div class="pack-body">
@@ -452,7 +452,7 @@
             <p>Every option above gives a plain answer: install, or don't.</p>
             <p class="fit-rule">
               The rule behind it: the sole must be at least <b>12 mm thick at the lugs</b> and
-              solid all the way through, so the 11.5 mm thread seats fully without reaching your foot.
+              solid all the way through, so the 10 mm thread seats fully without reaching your foot.
             </p>
           </div>
         </div>
@@ -479,7 +479,8 @@
           <table class="spec-table reveal">
             <tbody>
               <tr><th>Total length</th><td>15.5 mm (0.61 in)</td></tr>
-              <tr><th>Threaded point</th><td>11.5 mm (0.45 in), self-tapping</td></tr>
+              <tr><th>Threaded into the sole</th><td>10 mm (0.39 in), self-tapping</td></tr>
+              <tr><th>Stands proud of lug</th><td>3.5 mm — the part that bites the ice</td></tr>
               <tr><th>Drive head</th><td>4 mm — accepts 3.5 mm hex / small wrench</td></tr>
               <tr><th>Flange base</th><td>9 mm (0.35 in), sits flush</td></tr>
               <tr><th>Material</th><td>304 stainless steel — rust-resistant, hard enough for walking loads</td></tr>
@@ -496,12 +497,12 @@
               <h3>What we keep telling people</h3>
             </div>
             <ul class="spec-notes">
-              <li><b>Two pairs of boots, one pack.</b> 26 studs cover one pair at a typical walking density.</li>
+              <li><b>One pair, 17 to 32 studs.</b> Count depends on boot size and how much forefoot you cover; 26 is the usual count for a walking boot.</li>
               <li><b>Spring removal matters.</b> Bare pavement grinds the tips — pull them out when the ice goes.</li>
               <li><b>Sizing is not the issue, the sole is.</b> A cheap boot with a solid lug sole works; an expensive runner doesn't.</li>
             </ul>
             <figure class="spec-thumb">
-              <img src="./assets/img/product-detail.jpg" alt="Loose GripStuds studs on a white background" />
+              <img src="./assets/img/product-detail.jpg" alt="Loose StudlyLab ice studs on a white background" />
             </figure>
           </div>
         </div>
@@ -630,8 +631,9 @@
             </button>
             <div class="faq-a">
               <p>
-                8–10 across the forefoot and 4–6 in the heel. That's 24–32 per pair, so the
-                26-pack covers one pair and the 30-pack leaves a few spares.
+                17 to 32 per pair, depending on boot size — usually 8–10 across the forefoot and
+                4–6 in the heel per boot. The 26-pack covers most walking boots; the 30-pack leaves
+                a few spares.
               </p>
             </div>
           </div>
@@ -689,7 +691,7 @@
           STUDLY<span>LAB</span>
         </a>
         <p>
-          GripStuds screw-in ice studs, 304 stainless — triangle or trident face, solid soles only.
+          StudlyLab Ice Studs — 304 stainless screw-in studs — triangle or trident face, solid soles only.
         </p>
       </div>
 
@@ -718,7 +720,7 @@
     </div>
 
     <div class="wrap footer-bottom">
-      <span>© <span id="year">2026</span> StudlyLab · GripStuds. Outdoor ice and snow use only.</span>
+      <span>© <span id="year">2026</span> StudlyLab · Ice Studs. Outdoor ice and snow use only.</span>
       <span class="footer-preview">Local preview build — checkout is not connected.</span>
     </div>
   </footer>

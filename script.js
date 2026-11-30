@@ -1,5 +1,5 @@
-/* ==========================================================================
-   GripStuds · 本地预览站交互脚本
+﻿/* ==========================================================================
+   StudlyLab Ice Studs · 本地预览站交互脚本
    --------------------------------------------------------------------------
    这个文件只做 5 件小事，每一件都单独成段，看不懂可以先跳过：
      1. 页脚年份自动更新
@@ -178,7 +178,7 @@
           statusEl.textContent = 'Compatible';
           titleEl.textContent = 'Good — these will hold.';
           textEl.textContent =
-            'Your sole type (' + sole + ') has the solid rubber the 11.5 mm thread needs. ' +
+            'Your sole type (' + sole + ') has the solid rubber the 10 mm thread needs. ' +
             'Install on the raised lugs and stop screwing once the flange sits flush.';
         } else {
           statusEl.textContent = 'Not compatible';
