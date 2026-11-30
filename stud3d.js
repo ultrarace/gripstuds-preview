@@ -154,8 +154,8 @@
   function buildThread() {
     var N = 260;                 // 沿螺旋的分段数
     var threadTurns = 5.5;       // 圈数
-    var yTop = 0.44;             // 从哪里开始
-    var span = 1.30;             // 往下走多长
+    var yTop = 0.24;             // 从法兰下面开始，别顶穿法兰面
+    var span = 1.12;             // 往下走多长
     var positions = [];
     var indices = [];
 
@@ -253,22 +253,13 @@
     tridentGroup.add(arm);
   }
 
-  // 8.3 两种面共用中心的内六角孔（照片里那个深色小孔，用来插专用扳手）
-  var socketMat = new THREE.MeshStandardMaterial({
-    color: 0x1b2a36, metalness: 0.75, roughness: 0.8, side: THREE.DoubleSide
-  });
-  var socket = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.07, 6, 1, true), socketMat);
-  socket.position.y = FACE_BASE_Y + FACE_HEIGHT + 0.005;
+  // 8.3 顶面保持一整块平整的金属，不再放那颗小圆孔/小圆面
+  //     （如果以后要加内六角孔，这里再加一个深色六边形薄片即可）
 
   // 两个面放在同一位置，只显示其中一个
   tridentGroup.visible = false;
   stud.add(triangleGroup);
   stud.add(tridentGroup);
-  // 内六角孔跟着当前显示的面一起切换，所以各放一个
-  var triSocket = socket.clone();
-  var triSocket2 = socket.clone();
-  triangleGroup.add(triSocket);
-  tridentGroup.add(triSocket2);
 
   // 让模型整体稍微倾斜，看起来更有产品图的感觉
   stud.rotation.z = -0.55;   // 侧倾一点，让法兰的防滑面能被看到
