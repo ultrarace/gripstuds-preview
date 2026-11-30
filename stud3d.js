@@ -247,9 +247,9 @@
   for (var k = 0; k < 3; k++) {
     var armAngle = (k / 3) * Math.PI * 2 - Math.PI / 2;
     // 臂做宽一点，俯视时更饱满
-    var arm = new THREE.Mesh(new THREE.BoxGeometry(0.560, FACE_HEIGHT, 0.240), headMat);
+    var arm = new THREE.Mesh(new THREE.BoxGeometry(0.290, FACE_HEIGHT, 0.240), headMat);
     arm.rotation.y = -armAngle;
-    arm.position.set(0, FACE_MID_Y, 0);   // 三条臂都从圆心向外伸，共同把圆填满
+    arm.position.set(Math.cos(armAngle) * 0.145, FACE_MID_Y, Math.sin(armAngle) * 0.145);   // 每条臂只朝外伸半根，避免从圆心穿过变成六叉
     tridentGroup.add(arm);
   }
 
