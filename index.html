@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<!--
+  GripStuds · 本地预览站（人行走用 / 冰面防滑定位）
+  ------------------------------------------------------------------
+  这个文件夹是独立的新站，和上一层的 index.html / style.css / script.js 无关，
+  不会覆盖或改动原有的 Studly Lab 站点。
+
+  文件结构：
+    preview/
+      index.html      ← 你现在看的这个文件，负责页面内容和结构
+      style.css       ← 负责颜色、字体、排版、动画
+      script.js       ← 负责交互：手机菜单、FAQ 折叠、滚动出现、鞋底适配小工具
+      assets/img/     ← 产品图和场景图
+      assets/fonts/   ← 本地字体，断网也能正常显示
+
+  想直接看效果：双击本文件用浏览器打开即可。
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- 让手机端也按真实宽度渲染，不然手机上会是缩小版网页 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GripStuds — Screw-In Ice Studs for Walking Boots</title>
+  <meta name="description" content="26 hardened stainless-steel studs that screw into the lugs of your walking boots. No pull-on cleats, no cobbler — grip on ice and packed snow in five minutes." />
+
+  <!-- 本地字体声明：文件在 assets/fonts/ 里，离线也能显示 -->
+  <style>
+    @font-face { font-family: 'Tektur'; src: url('./assets/fonts/Tektur-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Tektur'; src: url('./assets/fonts/Tektur-Medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
+    @font-face { font-family: 'InstrumentSans'; src: url('./assets/fonts/InstrumentSans-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'InstrumentSans'; src: url('./assets/fonts/InstrumentSans-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('./assets/fonts/JetBrainsMono-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+  </style>
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body id="top">
+
+  <!-- ============ 顶部导航 ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="GripStuds home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        GRIP<span>STUDS</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#why">Why studs</a>
+        <a href="#design">The stud</a>
+        <a href="#traction">Traction</a>
+        <a href="#packs">Packs</a>
+        <a href="#fit">Fit check</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a class="btn btn-header" href="#packs">Shop the 26-pack</a>
+
+      <!-- 手机端汉堡按钮，点一下展开菜单（逻辑在 script.js） -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ 首屏 ============ -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>SCREW-IN ICE STUDS · WALKING BOOTS</p>
+
+          <h1>The sidewalk shouldn't be the <em>dangerous part</em> of winter.</h1>
+
+          <p class="lead">
+            GripStuds screw into the lugs your boots already have — 26 hardened stainless-steel
+            studs that turn a solid rubber sole into winter traction. No pull-on cleats, no cobbler,
+            no glue. Five minutes with the included key, and the ice stops deciding your route.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#how">Install in 5 minutes</a>
+            <a class="btn btn-ghost" href="#fit">Will they fit my boots?</a>
+          </div>
+
+          <dl class="hero-facts">
+            <div><dt>15.5 mm</dt><dd>stud length</dd></div>
+            <div><dt>26 pcs</dt><dd>+ install key</dd></div>
+            <div><dt>304 SS</dt><dd>hardened steel</dd></div>
+            <div><dt>≈7.5 mm</dt><dd>bite above lug</dd></div>
+          </dl>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="hero-img">
+            <img src="./assets/img/scene-snow.jpg" alt="Walker on a snow-packed winter trail in studded boots" />
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <div class="hero-chip">
+              <b>Triangle grip</b>
+              <span>3 contact edges per stud</span>
+            </div>
+          </div>
+          <figcaption>Field test · snow-packed trail, −4 °C · 26 studs per pair</figcaption>
+        </figure>
+      </div>
+
+      <!-- 首屏下方的一条信任信息 -->
+      <div class="trust-strip">
+        <div class="wrap trust-inner">
+          <span><b>14-day</b> returns, unused</span>
+          <span><b>Free shipping</b> over $25</span>
+          <span>Ships from Jinjiang, CN — <b>with tracking</b></span>
+          <span><b>304</b> stainless, rust-resistant</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 01 为什么要用钉 ============ -->
+    <section class="section" id="why">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow">01 — Why studs</p>
+          <h2>Every winter has the same three problems.</h2>
+          <p class="lead">
+            Ice, slush, and that one shaded patch of sidewalk that never melts. The gear most
+            people buy for it is either too little or too much.
+          </p>
+        </div>
+
+        <div class="compare-grid">
+          <article class="compare-card reveal">
+            <span class="card-tag">Option A</span>
+            <h3>Bare soles, zero bite</h3>
+            <p>
+              Wet rubber on ice sits around <b>μ 0.09</b> — roughly what a tyre has on sheet ice.
+              Fine until it isn't: a fall on the way to the bus is how most winter injuries start.
+            </p>
+            <p class="card-foot">Nothing to install. Nothing to save you.</p>
+          </article>
+
+          <article class="compare-card reveal">
+            <span class="card-tag">Option B</span>
+            <h3>Pull-on cleats</h3>
+            <p>
+              Coil-and-rubber cleats do grip, then shift underfoot, pack with snow, and have to
+              come off at every shop door. Most pairs are lost or left at home by February.
+            </p>
+            <p class="card-foot">Bulky, noisy indoors, easy to lose.</p>
+          </article>
+
+          <article class="compare-card compare-card--hero reveal">
+            <span class="card-tag">Option C</span>
+            <h3>Studs that live in the boot</h3>
+            <p>
+              GripStuds thread into the raised lugs of your own sole and stay there all season.
+              Nothing to strap on, nothing to carry, nothing that slides sideways mid-stride.
+            </p>
+            <p class="card-foot">Boots look and flex the way they always did.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 钉的结构 ============ -->
+    <section class="section section--panel" id="design">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow">02 — The stud</p>
+          <h2>15.5 mm long. Only about 7.5 mm of it ever touches the ice.</h2>
+          <p class="lead">
+            Most of the stud is thread — it has to hold through a whole winter of walking.
+            The working part is the point that stands proud of your boot's lug.
+          </p>
+        </div>
+
+        <div class="design-grid">
+          <figure class="design-figure reveal">
+            <img src="./assets/img/spec-side.jpg" alt="Single GripStuds stud with dimension callouts" />
+            <figcaption>Dimensional check · 4 mm head / 11.5 mm thread / 9 mm flange</figcaption>
+          </figure>
+
+          <div class="design-list reveal">
+            <div class="design-row">
+              <span class="design-num">11.5<small>mm</small></span>
+              <div>
+                <h4>Threaded point</h4>
+                <p>Coarse self-tapping thread that grips rubber instead of cutting through it.</p>
+              </div>
+            </div>
+            <div class="design-row">
+              <span class="design-num">9<small>mm</small></span>
+              <div>
+                <h4>Flange</h4>
+                <p>Sits flush with the lug and spreads your weight instead of punching through.</p>
+              </div>
+            </div>
+            <div class="design-row">
+              <span class="design-num">4<small>mm</small></span>
+              <div>
+                <h4>Drive head</h4>
+                <p>Takes the included key — or any 3.5 mm hex / small wrench.</p>
+              </div>
+            </div>
+            <div class="design-row design-row--accent">
+              <span class="design-num">≈7.5<small>mm</small></span>
+              <div>
+                <h4>Effective bite</h4>
+                <p>Lugs on a typical walking boot stand about 4 mm proud, leaving ≈7.5 mm of point working against the ice.</p>
+              </div>
+            </div>
+            <p class="note">
+              Material: 304 stainless, hardened. Salt, slush and road grit are the normal
+              operating conditions — not the exception.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 抓地数据 ============ -->
+    <section class="section" id="traction">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow">03 — Traction</p>
+          <h2>Grip on ice, measured.</h2>
+          <p class="lead">
+            Reference figures from our stud bench: hardened steel studs against a plain rubber
+            outsole, on ice at −5 °C. Same load, same surface, same day.
+          </p>
+        </div>
+
+        <div class="chart-card reveal">
+          <div class="chart-head">
+            <span class="chart-title">Friction coefficient μ · ice at −5 °C</span>
+            <span class="chart-src">Bench reference</span>
+          </div>
+
+          <div class="chart" id="tractionChart">
+            <!-- 每一行是一根条形：--bar 是宽度百分比，由 CSS 读取 -->
+            <div class="chart-row">
+              <span class="chart-label">Plain rubber outsole</span>
+              <div class="chart-track">
+                <div class="chart-bar chart-bar--muted" style="--bar: 29%">
+                  <span class="chart-value">0.09</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="chart-row">
+              <span class="chart-label">26 GripStuds, forefoot + heel</span>
+              <div class="chart-track">
+                <div class="chart-bar" style="--bar: 100%">
+                  <span class="chart-value">0.31</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="chart-scale" aria-hidden="true">
+              <span class="chart-scale-pad"></span>
+              <span class="chart-ticks">
+                <span>0</span><span>0.10</span><span>0.20</span><span>0.30</span><span>0.40</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="chart-foot">
+            <p class="chart-callout"><b>3.4×</b> more grip on ice than the same boot without studs.</p>
+            <p class="chart-caveat">
+              Bench reference, not a promise: real traction depends on ice hardness, temperature,
+              stud count and where you place them.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 两个规格 ============ -->
+    <section class="section section--panel" id="packs">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow">04 — Packs</p>
+          <h2>Two packs. One job.</h2>
+          <p class="lead">
+            Both are 15.5 mm 304 stainless with an install key in the box. The difference is
+            the profile, and what you plan to walk on.
+          </p>
+        </div>
+
+        <div class="packs-grid">
+          <!-- 26 钉：主推，给日常走路 -->
+          <article class="pack-card reveal">
+            <div class="pack-plate">
+              <img src="./assets/img/product-kit.jpg" alt="26 triangle-profile GripStuds with installation key" />
+              <span class="pack-badge">Most popular for walking</span>
+            </div>
+            <div class="pack-body">
+              <h3>Triangle 26</h3>
+              <p class="pack-sub">For commuting, dog walks and everyday winter sidewalks.</p>
+              <ul class="pack-list">
+                <li>26 triangle-profile studs + install key</li>
+                <li>Three contact edges per stud — all-round bite on ice and packed snow</li>
+                <li>Enough for one pair: 8–10 forefoot + 4–6 heel per boot</li>
+                <li>Best on hiking, winter and work boots with solid rubber lugs</li>
+              </ul>
+              <a class="btn btn-primary pack-cta" href="#fit">Check your boots first</a>
+            </div>
+          </article>
+
+          <!-- 30 钉：更硬的地形 -->
+          <article class="pack-card reveal">
+            <div class="pack-plate pack-plate--photo">
+              <img src="./assets/img/tri30-box.png" alt="30 trident-profile GripStuds in a clear storage case with key" />
+              <span class="pack-badge">Heavier ground</span>
+            </div>
+            <div class="pack-body">
+              <h3>Trident 30</h3>
+              <p class="pack-sub">For deeper snow, frozen rock and steeper winter trails.</p>
+              <ul class="pack-list">
+                <li>30 trident-profile studs + install key, in a clear storage case</li>
+                <li>Three sharp points per stud for sheet ice, frozen rock and wet stone</li>
+                <li>Covers a pair with spares for the season</li>
+                <li>Best on trail, hillside, shoreline and winter work boots</li>
+              </ul>
+              <a class="btn btn-ghost pack-cta" href="#specs">See full specs</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 安装 ============ -->
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow">05 — Installation</p>
+          <h2>Five minutes, one key, no cobbler.</h2>
+          <p class="lead">
+            If your boots have raised rubber lugs, you already own everything else you need —
+            a dry sole and a few minutes at the kitchen table.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step reveal">
+            <span class="step-num">1</span>
+            <h3>Pick your lugs</h3>
+            <p>
+              Choose raised, solid rubber lugs — nothing hollow. Plan 8–10 across the forefoot
+              and 4–6 in the heel, per boot. Spread them out rather than clustering.
+            </p>
+          </article>
+          <article class="step reveal">
+            <span class="step-num">2</span>
+            <h3>Screw in, stop flush</h3>
+            <p>
+              Drive each stud with the included key until the flange sits level with the lug
+              surface. Stop there — overdriving cuts the rubber.
+            </p>
+          </article>
+          <article class="step reveal">
+            <span class="step-num">3</span>
+            <h3>Walk, then remove in spring</h3>
+            <p>
+              Test on packed snow before sheet ice. Back the studs out when the season ends and
+              your boots go back to being ordinary boots.
+            </p>
+          </article>
+        </div>
+
+        <figure class="install-figure reveal">
+          <img src="./assets/img/tri26-sole.jpg" alt="Studs installed across the forefoot and heel of a lugged boot sole" />
+          <figcaption>
+            Installed layout · 8–10 studs forefoot, 4–6 heel · flange flush with the lug
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 06 鞋底适配小工具 ============ -->
+    <section class="section section--panel" id="fit">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow">06 — Fit check</p>
+          <h2>Will they hold in your boots?</h2>
+          <p class="lead">
+            Screw-in studs need something solid to bite. Pick the closest description of your
+            boot's sole and the answer updates below.
+          </p>
+        </div>
+
+        <div class="fit-grid">
+          <div class="fit-options reveal" role="group" aria-label="Boot sole types">
+            <!-- data-fit="ok" 表示可以装；data-fit="no" 表示不要装 -->
+            <button class="fit-chip" data-fit="ok" data-sole="Hard rubber lugs, 12 mm+">Hiking boots — hard lugs</button>
+            <button class="fit-chip" data-fit="ok" data-sole="Solid rubber sole, 12 mm+">Winter / snow boots — solid rubber</button>
+            <button class="fit-chip" data-fit="ok" data-sole="Solid rubber sole, 12 mm+">Work boots — solid rubber</button>
+            <button class="fit-chip" data-fit="ok" data-sole="Hard rubber lugs, 12 mm+">Wading boots — hard lugs</button>
+            <button class="fit-chip" data-fit="no" data-sole="Thin running-shoe sole">Running shoes — thin sole</button>
+            <button class="fit-chip" data-fit="no" data-sole="Soft EVA / foam outsole">EVA or foam sneakers</button>
+            <button class="fit-chip" data-fit="no" data-sole="Cork or air-chamber midsole">Cork / air midsole</button>
+            <button class="fit-chip" data-fit="no" data-sole="Hollow or soft sole">Not sure / soft sole</button>
+          </div>
+
+          <div class="fit-result reveal" id="fitResult" aria-live="polite">
+            <span class="fit-status">Waiting for input</span>
+            <h3>Choose your sole type</h3>
+            <p>Every option above gives a plain answer: install, or don't.</p>
+            <p class="fit-rule">
+              The rule behind it: the sole must be at least <b>12 mm thick at the lugs</b> and
+              solid all the way through, so the 11.5 mm thread seats fully without reaching your foot.
+            </p>
+          </div>
+        </div>
+
+        <div class="fit-note reveal">
+          <p>
+            <b>Not responsible for unsuitable installs.</b> Studs can tear out of hollow, foam or
+            cork soles, and can pierce a thin sole into the footbed. Outdoor ice and snow only —
+            steel tips will scratch tile, hardwood and polished floors.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 07 规格表 ============ -->
+    <section class="section" id="specs">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow">07 — Specifications</p>
+          <h2>Everything, to the millimetre.</h2>
+        </div>
+
+        <div class="spec-grid">
+          <table class="spec-table reveal">
+            <tbody>
+              <tr><th>Total length</th><td>15.5 mm (0.61 in)</td></tr>
+              <tr><th>Threaded point</th><td>11.5 mm (0.45 in), self-tapping</td></tr>
+              <tr><th>Drive head</th><td>4 mm — accepts 3.5 mm hex / small wrench</td></tr>
+              <tr><th>Flange base</th><td>9 mm (0.35 in), sits flush</td></tr>
+              <tr><th>Material</th><td>304 stainless steel, hardened</td></tr>
+              <tr><th>Pack</th><td>26 or 30 studs + 1 install key</td></tr>
+              <tr><th>Sole requirement</th><td>Solid rubber, 12 mm+ at the lugs</td></tr>
+              <tr><th>Use</th><td>Outdoor ice, snow and packed trails only</td></tr>
+            </tbody>
+          </table>
+
+          <div class="spec-side reveal">
+            <div class="spec-side-head">
+              <p class="eyebrow">Field notes</p>
+              <h3>What we keep telling people</h3>
+            </div>
+            <ul class="spec-notes">
+              <li><b>Two pairs of boots, one pack.</b> 26 studs cover one pair at a typical walking density.</li>
+              <li><b>Spring removal matters.</b> Bare pavement grinds the tips — pull them out when the ice goes.</li>
+              <li><b>Sizing is not the issue, the sole is.</b> A cheap boot with a solid lug sole works; an expensive runner doesn't.</li>
+            </ul>
+            <figure class="spec-thumb">
+              <img src="./assets/img/product-detail.jpg" alt="Loose GripStuds studs on a white background" />
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 08 使用场景 ============ -->
+    <section class="section section--panel" id="scenes">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow">08 — Where they go</p>
+          <h2>Made for the days you'd rather stay inside.</h2>
+        </div>
+
+        <div class="scenes-grid">
+          <figure class="scene reveal">
+            <img src="./assets/img/scene-snow.jpg" alt="Walking a snowy mountain trail" />
+            <figcaption>
+              <b>Snow-packed trails</b>
+              <span>Grip on the walk from the car park to the trailhead.</span>
+            </figcaption>
+          </figure>
+          <figure class="scene reveal">
+            <img src="./assets/img/scene-climb.jpg" alt="Climbing a rocky slope in studded boots" />
+            <figcaption>
+              <b>Mixed rock and ice</b>
+              <span>Where the trail freezes overnight and thaws by noon.</span>
+            </figcaption>
+          </figure>
+          <figure class="scene reveal">
+            <img src="./assets/img/scene-hike.jpg" alt="Hiking downhill on a winter path" />
+            <figcaption>
+              <b>Everyday winter walking</b>
+              <span>Commutes, dog walks and the school run on icy pavements.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 09 常见问题 ============ -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow">09 — FAQ</p>
+          <h2>Questions people ask before ordering.</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <!-- 每一组：按钮 + 折叠内容。按钮的 aria-expanded 由 script.js 切换 -->
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              Will they damage my boots?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <p>
+                Not on compatible boots — hard rubber, 12 mm or more at the lugs, and solid all
+                the way through. On hollow, foam or cork soles the thread has nothing to hold and
+                studs can tear out, which is why the fit check above is the first thing to do.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              How long does a set last?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <p>
+                Multiple seasons on ice and packed snow. Bare concrete, gravel and shop floors are
+                what grind the tips down — walk on winter surfaces, and take them out in spring.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              Can I wear them indoors?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <p>
+                No. Steel tips scratch tile, hardwood, laminate and stone. These are outdoor
+                winter studs — put the boots on at the door.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              How many studs do I need per boot?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <p>
+                8–10 across the forefoot and 4–6 in the heel. That's 24–32 per pair, so the
+                26-pack covers one pair and the 30-pack leaves a few spares.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              Do they come back out?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <p>
+                Yes — the same key backs them out. The small holes left in the rubber lug close up
+                and the boots wear normally through summer.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              Shipping and returns?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <p>
+                Ships from Jinjiang, Fujian, China with tracking. Flat rate $5.99, free over $25;
+                North America usually 1–3 weeks depending on customs. 14-day returns on unused
+                items in original packaging — email <a href="mailto:fjdj8@126.com">fjdj8@126.com</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 结尾行动区 ============ -->
+    <section class="closing">
+      <div class="wrap closing-inner reveal">
+        <p class="eyebrow">Next winter</p>
+        <h2>Twenty-six studs between you and the ice.</h2>
+        <p>Five minutes at the kitchen table. One season of not thinking about your footing.</p>
+        <div class="closing-cta">
+          <a class="btn btn-primary" href="#packs">Shop the 26-pack</a>
+          <a class="btn btn-ghost" href="#fit">Check boot compatibility</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 页脚 ============ -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true"></span>
+          GRIP<span>STUDS</span>
+        </a>
+        <p>Screw-in ice studs for people who walk. 304 stainless, solid soles only.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#design">The stud</a>
+        <a href="#packs">Packs</a>
+        <a href="#specs">Specifications</a>
+        <a href="#fit">Fit check</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#faq">FAQ</a>
+        <a href="mailto:fjdj8@126.com">fjdj8@126.com</a>
+        <a href="#faq">Shipping &amp; returns</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Shipping</h4>
+        <p class="footer-small">
+          From Jinjiang, Fujian, CN · flat $5.99 · free over $25 · tracking included.
+        </p>
+      </div>
+    </div>
+
+    <div class="wrap footer-bottom">
+      <span>© <span id="year">2026</span> GripStuds. Outdoor ice and snow use only.</span>
+      <span class="footer-preview">Local preview build — checkout is not connected.</span>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
