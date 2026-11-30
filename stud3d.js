@@ -207,13 +207,14 @@
   // 7.4 法兰：薄薄的锥形圆盘（照片里那块 8–9 mm 的盘，厚约 1 mm）
   var flangeProfile = [
     new THREE.Vector2(0.175, 0.100),
-    new THREE.Vector2(0.300, 0.086),
-    new THREE.Vector2(0.460, 0.050),
-    new THREE.Vector2(0.585, 0.022),
-    new THREE.Vector2(0.610, 0.002),
-    new THREE.Vector2(0.590, -0.018),
-    new THREE.Vector2(0.320, -0.030),
-    new THREE.Vector2(0.175, -0.035)
+    new THREE.Vector2(0.300, 0.088),
+    new THREE.Vector2(0.460, 0.056),
+    new THREE.Vector2(0.585, 0.030),
+    new THREE.Vector2(0.616, 0.004),
+    new THREE.Vector2(0.610, -0.044),
+    new THREE.Vector2(0.560, -0.066),
+    new THREE.Vector2(0.330, -0.080),
+    new THREE.Vector2(0.175, -0.090)
   ];
   var flange = new THREE.Mesh(new THREE.LatheGeometry(flangeProfile, 64), steelMat);
   flange.position.y = 0.330;
@@ -240,7 +241,8 @@
   tridentGroup.add(hub);
   for (var k = 0; k < 3; k++) {
     var armAngle = (k / 3) * Math.PI * 2 - Math.PI / 2;
-    var arm = new THREE.Mesh(new THREE.BoxGeometry(0.330, FACE_HEIGHT, 0.110), headMat);
+    // 臂做宽一点，俯视时更饱满
+    var arm = new THREE.Mesh(new THREE.BoxGeometry(0.330, FACE_HEIGHT, 0.170), headMat);
     arm.rotation.y = -armAngle;
     arm.position.set(Math.cos(armAngle) * 0.140, FACE_MID_Y, Math.sin(armAngle) * 0.140);
     tridentGroup.add(arm);
