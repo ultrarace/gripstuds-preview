@@ -241,15 +241,15 @@
 
   // 8.2 三叉防滑面：中心圆柱 + 三条呈 120° 分布的厚棱
   var tridentGroup = new THREE.Group();
-  var hub = new THREE.Mesh(new THREE.CylinderGeometry(0.130, 0.150, FACE_HEIGHT, 24), headMat);
+  var hub = new THREE.Mesh(new THREE.CylinderGeometry(0.170, 0.195, FACE_HEIGHT, 24), headMat);
   hub.position.y = FACE_MID_Y;
   tridentGroup.add(hub);
   for (var k = 0; k < 3; k++) {
     var armAngle = (k / 3) * Math.PI * 2 - Math.PI / 2;
     // 臂做宽一点，俯视时更饱满
-    var arm = new THREE.Mesh(new THREE.BoxGeometry(0.330, FACE_HEIGHT, 0.170), headMat);
+    var arm = new THREE.Mesh(new THREE.BoxGeometry(0.600, FACE_HEIGHT, 0.340), headMat);
     arm.rotation.y = -armAngle;
-    arm.position.set(Math.cos(armAngle) * 0.140, FACE_MID_Y, Math.sin(armAngle) * 0.140);
+    arm.position.set(0, FACE_MID_Y, 0);   // 三条臂都从圆心向外伸，共同把圆填满
     tridentGroup.add(arm);
   }
 
