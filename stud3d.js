@@ -54,8 +54,8 @@
   var scene = new THREE.Scene();
 
   var camera = new THREE.PerspectiveCamera(34, 4 / 3, 0.1, 100);
-  camera.position.set(0, 0.92, 4.75);
-  camera.lookAt(0, -0.16, 0);
+  camera.position.set(0, 0.78, 4.85);
+  camera.lookAt(0, -0.04, 0);
 
   // ---------- 4. 用一张「渐变图」冒充环境光反射 ----------
   // 金属材质如果没有环境反射会发黑，这里用 canvas 画一张渐变当环境贴图，不依赖任何图片文件
@@ -204,44 +204,45 @@
   });
   stud.add(buildThread());
 
-  // 7.4 法兰：薄薄的锥形圆盘（照片里那块 9 mm 的盘），中间略鼓、边缘很薄
+  // 7.4 法兰：薄薄的锥形圆盘（照片里那块 8–9 mm 的盘，厚约 1 mm）
   var flangeProfile = [
-    new THREE.Vector2(0.175, 0.150),
-    new THREE.Vector2(0.300, 0.128),
-    new THREE.Vector2(0.460, 0.070),
-    new THREE.Vector2(0.585, 0.030),
-    new THREE.Vector2(0.610, 0.004),
-    new THREE.Vector2(0.590, -0.026),
-    new THREE.Vector2(0.320, -0.044),
-    new THREE.Vector2(0.175, -0.052)
+    new THREE.Vector2(0.175, 0.100),
+    new THREE.Vector2(0.300, 0.086),
+    new THREE.Vector2(0.460, 0.050),
+    new THREE.Vector2(0.585, 0.022),
+    new THREE.Vector2(0.610, 0.002),
+    new THREE.Vector2(0.590, -0.018),
+    new THREE.Vector2(0.320, -0.030),
+    new THREE.Vector2(0.175, -0.035)
   ];
   var flange = new THREE.Mesh(new THREE.LatheGeometry(flangeProfile, 64), steelMat);
   flange.position.y = 0.330;
   stud.add(flange);
 
-  // 7.5 驱动面底座：法兰正中那圈低矮的圆台
-  var faceBase = new THREE.Mesh(new THREE.CylinderGeometry(0.238, 0.262, 0.06, 36), headMat);
-  faceBase.position.y = 0.462;
-  stud.add(faceBase);
+  // ---------- 8. 两种防滑面 ----------
+  // 尺寸照照片：直径 4 mm、高出法兰 3 mm，是一整块又粗又高的凸台，
+  // 不是薄薄一层贴片。法兰顶面在 y≈0.43，凸台从 0.43 长到 0.83。
+  var FACE_BASE_Y = 0.430;
+  var FACE_HEIGHT = 0.400;
+  var FACE_MID_Y = FACE_BASE_Y + FACE_HEIGHT / 2;
 
-  // ---------- 8. 两种防滑面（装在圆台上，面向冰面）----------
-  // 8.1 三角防滑面：一块三棱台，三条棱就是咬冰的边
+  // 8.1 三角防滑面：一整块三棱台，三条竖棱就是咬冰的边
   var triangleGroup = new THREE.Group();
-  var triPad = new THREE.Mesh(new THREE.CylinderGeometry(0.245, 0.262, 0.075, 3), headMat);
+  var triPad = new THREE.Mesh(new THREE.CylinderGeometry(0.265, 0.290, FACE_HEIGHT, 3), headMat);
   triPad.rotation.y = 0;             // 让一个平面正对镜头，三角面更清楚
-  triPad.position.y = 0.518;
+  triPad.position.y = FACE_MID_Y;
   triangleGroup.add(triPad);
 
-  // 8.2 三叉防滑面：中心圆柱 + 三条呈 120° 分布的棱
+  // 8.2 三叉防滑面：中心圆柱 + 三条呈 120° 分布的厚棱
   var tridentGroup = new THREE.Group();
-  var hub = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.125, 0.075, 24), headMat);
-  hub.position.y = 0.518;
+  var hub = new THREE.Mesh(new THREE.CylinderGeometry(0.130, 0.150, FACE_HEIGHT, 24), headMat);
+  hub.position.y = FACE_MID_Y;
   tridentGroup.add(hub);
   for (var k = 0; k < 3; k++) {
     var armAngle = (k / 3) * Math.PI * 2 - Math.PI / 2;
-    var arm = new THREE.Mesh(new THREE.BoxGeometry(0.235, 0.075, 0.095), headMat);
+    var arm = new THREE.Mesh(new THREE.BoxGeometry(0.330, FACE_HEIGHT, 0.110), headMat);
     arm.rotation.y = -armAngle;
-    arm.position.set(Math.cos(armAngle) * 0.115, 0.518, Math.sin(armAngle) * 0.115);
+    arm.position.set(Math.cos(armAngle) * 0.140, FACE_MID_Y, Math.sin(armAngle) * 0.140);
     tridentGroup.add(arm);
   }
 
@@ -249,8 +250,8 @@
   var socketMat = new THREE.MeshStandardMaterial({
     color: 0x1b2a36, metalness: 0.75, roughness: 0.8, side: THREE.DoubleSide
   });
-  var socket = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.078, 0.06, 6, 1, true), socketMat);
-  socket.position.y = 0.545;
+  var socket = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.07, 6, 1, true), socketMat);
+  socket.position.y = FACE_BASE_Y + FACE_HEIGHT + 0.005;
 
   // 两个面放在同一位置，只显示其中一个
   tridentGroup.visible = false;
