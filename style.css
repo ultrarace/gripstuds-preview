@@ -532,6 +532,10 @@ h2 {
   font-size: 0.86rem;
   color: var(--muted);
 }
+.note b { color: var(--ink); }
+
+/* 产品包下面的补充说明，和卡片拉开一点距离 */
+.packs-note { margin-top: 1.8rem; max-width: 68ch; }
 
 /* ===== 03 数据图 ===== */
 .chart-card {
