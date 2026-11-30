@@ -221,6 +221,40 @@
             </p>
           </div>
         </div>
+        <!-- 3D 展示：Three.js 实时渲染的钉（脚本在本地，断网也能看） -->
+        <div class="stud3d reveal" id="stud3d">
+          <div class="stud3d-stage" id="stud3dStage">
+            <!-- 3D 画布；浏览器不支持 WebGL 时会被隐藏 -->
+            <canvas id="stud3dCanvas" aria-label="Rotating 3D model of a GripStuds stud"></canvas>
+            <!-- 退路：不支持 3D 时显示的静态图 -->
+            <img class="stud3d-fallback" src="./assets/img/product-detail.jpg" alt="GripStuds stud, close-up" />
+            <span class="stud3d-hint">Drag to spin</span>
+            <span class="stud3d-tag">304 stainless</span>
+          </div>
+
+          <div class="stud3d-side">
+            <p class="eyebrow">Grip face</p>
+            <h3>Two faces, one body.</h3>
+            <p class="stud3d-lead">
+              The body never changes: 15.5 mm of 304 stainless. The face is what meets the ice.
+            </p>
+
+            <div class="face-switch" role="group" aria-label="Choose grip face">
+              <button class="face-btn is-active" type="button" data-face="triangle" aria-pressed="true">
+                <span class="face-btn-name">Triangle</span>
+                <span class="face-btn-meta">3 flat edges</span>
+              </button>
+              <button class="face-btn" type="button" data-face="trident" aria-pressed="false">
+                <span class="face-btn-name">Trident</span>
+                <span class="face-btn-meta">3 sharp points</span>
+              </button>
+            </div>
+
+            <p class="stud3d-note" id="stud3dNote">
+              Pavements, commutes, packed snow. Three flat edges spread the bite.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -689,6 +723,9 @@
     </div>
   </footer>
 
+  <!-- Three.js 用本地文件，不走 CDN；stud3d.js 负责 3D 那块 -->
+  <script src="./assets/vendor/three.min.js" defer></script>
+  <script src="./stud3d.js" defer></script>
   <script src="./script.js"></script>
 </body>
 </html>
