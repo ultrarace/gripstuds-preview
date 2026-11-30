@@ -205,18 +205,23 @@
   stud.add(buildThread());
 
   // 7.4 法兰：薄薄的锥形圆盘（照片里那块 8–9 mm 的盘，厚约 1 mm）
+  //     截面从底面内圈往上绕到顶面内圈，法线朝外；再用双面材质兜底，
+  //     保证从任何角度看都是实心金属，不会像透明的一样看穿。
   var flangeProfile = [
-    new THREE.Vector2(0.175, 0.100),
-    new THREE.Vector2(0.300, 0.088),
-    new THREE.Vector2(0.460, 0.056),
-    new THREE.Vector2(0.585, 0.030),
-    new THREE.Vector2(0.616, 0.004),
-    new THREE.Vector2(0.610, -0.044),
-    new THREE.Vector2(0.560, -0.066),
+    new THREE.Vector2(0.175, -0.090),
     new THREE.Vector2(0.330, -0.080),
-    new THREE.Vector2(0.175, -0.090)
+    new THREE.Vector2(0.560, -0.066),
+    new THREE.Vector2(0.610, -0.044),
+    new THREE.Vector2(0.616, 0.004),
+    new THREE.Vector2(0.585, 0.030),
+    new THREE.Vector2(0.460, 0.056),
+    new THREE.Vector2(0.300, 0.088),
+    new THREE.Vector2(0.175, 0.100)
   ];
-  var flange = new THREE.Mesh(new THREE.LatheGeometry(flangeProfile, 64), steelMat);
+  // 法兰单独一份材质并双面渲染：不管从哪个角度看都不会「透」
+  var flangeMat = steelMat.clone();
+  flangeMat.side = THREE.DoubleSide;
+  var flange = new THREE.Mesh(new THREE.LatheGeometry(flangeProfile, 64), flangeMat);
   flange.position.y = 0.330;
   stud.add(flange);
 
